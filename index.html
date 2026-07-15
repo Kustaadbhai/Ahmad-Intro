@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad — GoHighLevel & Automation Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="avatar">A</div>
+    <div class="who">
+      <div class="name">Ahmad</div>
+      <div class="role">GoHighLevel · Automation · AI Chatbots</div>
+    </div>
+    <div class="top-badges">
+      <span class="badge"><span class="dot green"></span> Available now</span>
+      <span class="badge" onclick="toast('I reply fast — usually within the hour, any timezone.')">⚡ Avg response: <span class="num">&nbsp;47 min</span></span>
+      <span class="badge" onclick="toast('Every project delivered complete. Zero unfinished handoffs.')">✅ 100% task completion</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Your systems, working while you sleep</span>
+      <h1>Your CRM is <span class="leak">leaking leads.</span><br>I find the leak — <span class="fix">and seal it.</span></h1>
+      <p class="sub">Missed calls, cold leads, no-shows, broken automations — every one of them is revenue walking out the door. I build systems that catch every lead and follow up automatically.</p>
+      <div class="hero-cta">
+        <button class="btn primary" onclick="toast('Message me on Upwork — free audit of your current setup 👋')">Get a free system audit</button>
+        <span class="hint">👆 Everything on this page is clickable — try it</span>
+      </div>
+    </div>
+
+    <!-- Funnel simulation -->
+    <div class="sim-card">
+      <div class="sim-head">
+        <h3>Watch your pipeline — live</h3>
+        <div class="switch">
+          <button id="btnBefore" class="active-before" onclick="setMode('before')">Before</button>
+          <button id="btnAfter" onclick="setMode('after')">After Ahmad</button>
+        </div>
+      </div>
+      <svg id="funnel" viewBox="0 0 460 250" xmlns="http://www.w3.org/2000/svg">
+        <!-- funnel shape -->
+        <path d="M40 30 L420 30 L330 120 L330 175 L130 175 L130 120 Z"
+              fill="#FFF1E2" stroke="#EED3B8" stroke-width="2"/>
+        <!-- leak holes -->
+        <g id="leaks">
+          <circle class="hole" cx="120" cy="80" r="7" fill="#E0442E"/>
+          <circle class="hole" cx="345" cy="82" r="7" fill="#E0442E"/>
+          <circle class="hole" cx="150" cy="150" r="7" fill="#E0442E"/>
+          <circle class="hole" cx="312" cy="148" r="7" fill="#E0442E"/>
+        </g>
+        <!-- patches (hidden in before mode) -->
+        <g id="patches" opacity="0">
+          <g transform="translate(120 80)"><circle r="9" fill="#0E7C6B"/><text y="4" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">✓</text></g>
+          <g transform="translate(345 82)"><circle r="9" fill="#0E7C6B"/><text y="4" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">✓</text></g>
+          <g transform="translate(150 150)"><circle r="9" fill="#0E7C6B"/><text y="4" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">✓</text></g>
+          <g transform="translate(312 148)"><circle r="9" fill="#0E7C6B"/><text y="4" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">✓</text></g>
+        </g>
+        <!-- labels -->
+        <text x="230" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#7A6357" font-family="Instrument Sans">LEADS IN</text>
+        <text x="230" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#7A6357" font-family="Instrument Sans">BOOKED CALLS OUT</text>
+        <!-- collection tray -->
+        <rect x="150" y="200" width="160" height="18" rx="9" fill="#FFE3C2"/>
+        <g id="dots"></g>
+      </svg>
+      <div class="sim-stats">
+        <div class="sim-stat"><div class="v" id="statIn">0</div><div class="l">Leads in</div></div>
+        <div class="sim-stat"><div class="v bad" id="statLost">0</div><div class="l">Leads lost</div></div>
+        <div class="sim-stat"><div class="v good" id="statBooked">0</div><div class="l">Booked</div></div>
+      </div>
+      <p class="sim-note" id="simNote">😬 This is what most accounts look like when I open them. Click <b>“After Ahmad.”</b></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAIN POINTS ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Does any of this sound familiar?</h2>
+      <p>Click a card to see how I fix it.</p>
+    </div>
+    <div class="pains">
+      <div class="pain" onclick="this.classList.toggle('flipped')">
+        <div class="pain-inner">
+          <div class="pain-face pain-front">
+            <div class="emoji">📞</div>
+            <h3>"Leads message us… and nobody replies for hours."</h3>
+            <p>By the time you respond, they've hired someone else. Speed-to-lead is everything.</p>
+            <span class="flip-hint">See my fix →</span>
+          </div>
+          <div class="pain-face pain-back">
+            <div class="emoji">⚡</div>
+            <h3>Instant AI response, 24/7</h3>
+            <p>I set up AI chatbots + missed-call text-back that reply in under 10 seconds, qualify the lead, and book them straight onto your calendar — even at 3 AM.</p>
+            <span class="flip-hint">← Flip back</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pain" onclick="this.classList.toggle('flipped')">
+        <div class="pain-inner">
+          <div class="pain-face pain-front">
+            <div class="emoji">🕳️</div>
+            <h3>"We paid for a CRM but honestly nobody uses it."</h3>
+            <p>Half-built pipelines, duplicate contacts, automations that fire at the wrong time — so your team went back to spreadsheets.</p>
+            <span class="flip-hint">See my fix →</span>
+          </div>
+          <div class="pain-face pain-back">
+            <div class="emoji">🔧</div>
+            <h3>A full system audit &amp; rebuild</h3>
+            <p>I map your real sales process first, then rebuild pipelines, tags, and workflows around it. Your team gets a system that's easier than the spreadsheet.</p>
+            <span class="flip-hint">← Flip back</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pain" onclick="this.classList.toggle('flipped')">
+        <div class="pain-inner">
+          <div class="pain-face pain-front">
+            <div class="emoji">👻</div>
+            <h3>"People book calls — then ghost us."</h3>
+            <p>No-shows are silently costing you 20–40% of your booked revenue every single month.</p>
+            <span class="flip-hint">See my fix →</span>
+          </div>
+          <div class="pain-face pain-back">
+            <div class="emoji">📅</div>
+            <h3>No-show recovery sequences</h3>
+            <p>Smart reminder cadence (SMS + email + voicemail drops), confirmation flows, and automatic re-booking links for anyone who misses. Show-up rates climb fast.</p>
+            <span class="flip-hint">← Flip back</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KPI DASHBOARD ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The numbers I hold myself to</h2>
+      <p>Tap any card for the story behind it.</p>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi" onclick="this.classList.toggle('open')">
+        <div class="k-label">Avg. response time</div>
+        <div class="k-value"><span data-count="47">0</span><span class="unit"> min</span></div>
+        <div class="k-sub">Any timezone, any day</div>
+        <div class="k-detail">You'll never chase me for an update. Fast replies aren't a courtesy — they're part of the system I run my own work on.</div>
+      </div>
+      <div class="kpi" onclick="this.classList.toggle('open')">
+        <div class="k-label">Task completion</div>
+        <div class="k-value"><span data-count="100">0</span><span class="unit">%</span></div>
+        <div class="k-sub">Zero unfinished handoffs</div>
+        <div class="k-detail">"0 errors, 100% task completion. Could not be happier." — actual client feedback from a long-term Upwork engagement.</div>
+      </div>
+      <div class="kpi" onclick="this.classList.toggle('open')">
+        <div class="k-label">CRM platforms mastered</div>
+        <div class="k-value"><span data-count="35">0</span><span class="unit">+</span></div>
+        <div class="k-sub">GHL, HubSpot, Salesforce…</div>
+        <div class="k-detail">Every CRM has quirks. Having built in 35+ of them means I've almost certainly already solved the exact problem your stack is throwing at you.</div>
+      </div>
+      <div class="kpi" onclick="this.classList.toggle('open')">
+        <div class="k-label">Automations shipped</div>
+        <div class="k-value"><span data-count="400">0</span><span class="unit">+</span></div>
+        <div class="k-sub">Workflows running daily</div>
+        <div class="k-detail">Lead nurture, no-show recovery, review requests, onboarding flows, AI booking bots — built once, earning every day since.</div>
+      </div>
+    </div>
+
+    <div class="charts">
+      <div class="chart-card">
+        <h3>What changes when the system works</h3>
+        <p class="cc-sub">Typical before → after across recent client builds (hover the bars)</p>
+        <div class="bars" id="bars"></div>
+        <div class="legend">
+          <span><span class="sw" style="background:#F3CBB6"></span> Before</span>
+          <span><span class="sw" style="background:var(--amber)"></span> After the build</span>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3>Where my hours actually go</h3>
+        <p class="cc-sub">No busywork — every hour maps to revenue</p>
+        <div class="donut-wrap">
+          <svg width="170" height="170" viewBox="0 0 170 170" id="donut">
+            <g transform="translate(85 85)"></g>
+            <text x="85" y="80" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="26" fill="#33241D" id="donutVal">—</text>
+            <text x="85" y="100" text-anchor="middle" font-family="Instrument Sans" font-weight="600" font-size="11" fill="#7A6357" id="donutLabel">tap a segment</text>
+          </svg>
+          <ul class="donut-legend" id="donutLegend"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How I turn "it's broken" into "it runs itself"</h2>
+      <p>My exact 4-step process — click through it.</p>
+    </div>
+    <div class="process">
+      <div class="steps" id="steps"></div>
+      <div class="step-panel" id="stepPanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CRM STRIP ============ -->
+<section>
+  <div class="wrap">
+    <div class="crm-strip">
+      <div>
+        <h2>I've built inside <span class="big">35+ CRMs.</span><br>Yours won't surprise me.</h2>
+        <p>GoHighLevel is my home base, but whatever stack you're on — I've probably already untangled it for someone else.</p>
+      </div>
+      <button class="btn light" onclick="openModal()">See all 35+ platforms →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<div class="wrap final">
+  <h2>Stop losing leads you already paid for.</h2>
+  <p>Message me on Upwork and I'll audit your current setup for free — you'll see exactly where the leaks are, whether you hire me or not.</p>
+  <button class="btn primary" onclick="toast('Hit that message button on Upwork — talk soon! 🚀')">Message me — free audit</button>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3>35+ platforms, one specialist</h3>
+    <p class="m-sub">Highlighted = my deepest expertise. Hover around — I've shipped real client work in every one of these.</p>
+    <div class="crm-grid" id="crmGrid"></div>
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
